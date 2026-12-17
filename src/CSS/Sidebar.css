@@ -12,8 +12,14 @@
     z-index: 1;
 }
 .profile{
-    width: 35px;
-    border-radius: 50px;
+    max-width: 40px;
+    min-width: 40px;
+    max-height: 40px;
+    min-height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    cursor: pointer;
 }
 .navButton{
     font-size: 1.5rem;
@@ -35,4 +41,12 @@
     padding-left: 35px;
     box-sizing: border-box;
     height: 80px;
+}
+.name{
+    border: none;
+    display: flex;
+    max-width: 100px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
 }
