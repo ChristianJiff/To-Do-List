@@ -1,0 +1,87 @@
+.to-do-container{
+    margin:10px;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);
+}
+.to-do{
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 2rem;
+}
+.input{
+    font-size: 1.6rem;
+    margin-left: 5px;
+    border-radius: 5px;
+    border: 1px solid #c9c9c9;
+}
+.input-container{
+    display: flex;
+}
+.add-button{
+    font-size: 1.3rem;
+    padding: 5px 10px;
+    cursor: pointer;
+    background-color: #ffffff;
+    margin-left: 5px;
+    border-radius: 5px;
+    border: 1px solid #c9c9c9
+}
+.dates{
+    font-size: 1.6rem;
+    margin-left: 5px;
+    border-radius: 5px;
+    border: 1px solid #c9c9c9;
+    cursor: pointer;
+}
+.tsk, .dl{
+    font-size: 1.5rem;
+}
+.dl-overdue{
+    font-size: 1.5rem;
+    color: rgb(255, 45, 45);
+}
+.delete-button, .done-button, .undo-button, .clear-button{
+    font-size: 1.2rem;
+    font-family: Arial, Helvetica, sans-serif;
+    border: 1px solid #c9c9c9;
+    border-radius: 5px;
+    background-color: #ffffff;
+    margin-left: 5px;
+    padding: 5px 10px;
+    cursor: pointer;
+    color: #000000;
+}
+.delete-button:hover, .done-button:hover, .undo-button:hover, .clear-button:hover, .add-button:hover{
+    background-color: #f0f0f0;
+}
+table{
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 16px;
+    font-family: Arial, Helvetica, sans-serif;
+    table-layout: fixed;
+}
+
+table th,
+table td{
+    font-size: 1.6rem;
+    text-align: left;
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+.counter{
+    margin-top: 5px;
+    margin-right: 10px;
+}
+.title-row{
+    display: flex;
+    justify-content: space-between;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.3em;
+    align-items: baseline;
+}
+.empty{
+    font-size: 1.5em;
+    text-align: center;
+    margin: 150px;
+}
