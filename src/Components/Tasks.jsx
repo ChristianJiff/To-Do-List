@@ -10,6 +10,7 @@ function Tasks({tab}){
 
     const [newTask, setNewTask] = useState("");
     const [newDeadline, setNewDeadline] = useState("")
+    const [newTime, setNewTime] = useState("")
 
     useEffect(() => {
         localStorage.setItem("tasks", JSON.stringify(tasks));
@@ -25,11 +26,27 @@ function Tasks({tab}){
         }
     }
 
+    function formatTime(time) {
+    if (!time) return "";
+
+    const [hours, minutes] = time.split(":");
+
+    const date = new Date();
+    date.setHours(Number(hours), Number(minutes));
+
+    return date.toLocaleTimeString("en-US", {
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true
+    });
+}
+
     function addTask(){
     if(newTask.trim() !== ""){
-        setTasks(t => [...t, {id: Date.now(), text: newTask, deadline: newDeadline, done: false}]);
+        setTasks(t => [...t, {id: Date.now(), text: newTask, time: newTime, deadline: newDeadline || (newTime ? new Date().toLocaleDateString("en-CA") : ""), done: false, description: ""}]);
         setNewTask("");
         setNewDeadline("");
+        setNewTime("");
         }
     }
 
@@ -49,6 +66,10 @@ function Tasks({tab}){
         setTasks(completedTask);
     }
 
+    function updateDesc(id, value){
+        setTasks(tasks.map(task => task.id === id ? {...task, description: value} : task));
+    }
+
     const visibleTasks = tasks.filter(task => tab === "completed" ? task.done : !task.done );
 
     const count = visibleTasks.length;
@@ -56,6 +77,7 @@ function Tasks({tab}){
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
+    const now = new Date();
 
 
     return(
@@ -80,27 +102,50 @@ function Tasks({tab}){
                     onChange={(e) => setNewDeadline (e.target.value)}
                     value={newDeadline}/>
 
+                <input
+                    className="dates"
+                    type="time"
+                    onChange={(e) => setNewTime (e.target.value)}
+                    value={newTime}
+                    />
+
             <button className="add-button" onClick={addTask}>Add</button>
             </div>
             <table>
                 <thead>
                     <tr>
                         <th>Task</th>
+                        <th>Description</th>
                         <th>Deadline</th>
                         <th></th>
                     </tr>
                 </thead>
                 <tbody>
                     {visibleTasks.map((task) => {
-                        const overdue = task.deadline && new Date(task.deadline + "T00:00:00") < today && !task.done;
+                        const overdue = task.deadline && new Date(task.deadline + "T" + (task.time || "23:59")) < now && !task.done;
                     return (
                     <tr key={task.id}>
                         <td className="tsk">{task.text}</td>
-                        <td className={overdue ? "dl-overdue" : "dl"}>{task.deadline || "No deadline"}</td>
                         <td>
-                            {tab === "completed" ? (<button className="clear-button" onClick={() => deleteTask(task.id)}>Clear</button>) 
+                            <textarea 
+                            rows = {2}
+                            className="description" 
+                            value={task.description || ""}
+                            placeholder="Enter description" 
+                            onChange={(e) => updateDesc(task.id, e.target.value)} 
+                            style={{fontSize: (task.description || "").length > 33 ? "1rem" : "1.4rem"}}
+                            onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), e.target.blur())}/>
+                        </td>
+                        <td className={overdue ? "dl-overdue" : "dl"}>
+                            <div className="deadlines">
+                                <span>{task.deadline || "No deadline"}</span>
+                                {task.time ? <span className="time">{formatTime(task.time)}</span> : null}
+                            </div>
+                        </td>
+                        <td>
+                            {tab === "completed" ? (<button className="undo-button" onClick={() => doneTask(task.id)}>Clear</button>) 
                             : (<button className="done-button" onClick={() => doneTask(task.id)}>Done</button>)}
-                            {tab === "completed" ? (<button className="undo-button" onClick={() => doneTask(task.id)}>Undo</button>) 
+                            {tab === "completed" ? (<button className="clear-button" onClick={() => deleteTask(task.id)}>Undo</button>) 
                             : (<button className="delete-button" onClick={() => deleteTask(task.id)}>Delete</button>)}
                         </td>
                     </tr>)})}

@@ -1,3 +1,6 @@
+[data-theme="dark"] .dates::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+}
 .to-do-container{
     margin:10px;
     padding: 20px;
@@ -12,7 +15,6 @@
     font-size: 1.6rem;
     margin-left: 5px;
     border-radius: 5px;
-    border: 1px solid #c9c9c9;
 }
 .input-container{
     display: flex;
@@ -21,38 +23,40 @@
     font-size: 1.3rem;
     padding: 5px 10px;
     cursor: pointer;
-    background-color: #ffffff;
     margin-left: 5px;
     border-radius: 5px;
-    border: 1px solid #c9c9c9
 }
 .dates{
     font-size: 1.6rem;
     margin-left: 5px;
     border-radius: 5px;
-    border: 1px solid #c9c9c9;
     cursor: pointer;
 }
-.tsk, .dl{
+.tsk{
     font-size: 1.5rem;
 }
+.dl{
+    font-size: 1.4rem;
+}
 .dl-overdue{
-    font-size: 1.5rem;
-    color: rgb(255, 45, 45);
+    font-size: 1.4rem;
+    color: rgb(182, 34, 34);
+}
+.deadlines{
+    display: flex;
+    flex-direction: column;
+}
+.time{
+    font-size: 1.2rem;
+    color: #585757;
 }
 .delete-button, .done-button, .undo-button, .clear-button{
     font-size: 1.2rem;
     font-family: Arial, Helvetica, sans-serif;
-    border: 1px solid #c9c9c9;
     border-radius: 5px;
-    background-color: #ffffff;
     margin-left: 5px;
     padding: 5px 10px;
     cursor: pointer;
-    color: #000000;
-}
-.delete-button:hover, .done-button:hover, .undo-button:hover, .clear-button:hover, .add-button:hover{
-    background-color: #f0f0f0;
 }
 table{
     border-collapse: collapse;
@@ -67,7 +71,6 @@ table td{
     font-size: 1.6rem;
     text-align: left;
     padding: 10px;
-    border-bottom: 1px solid #ddd;
 }
 .counter{
     margin-top: 5px;
@@ -84,4 +87,11 @@ table td{
     font-size: 1.5em;
     text-align: center;
     margin: 150px;
+}
+.description{
+    border: none;
+    width: 90%;
+    field-sizing: content;
+    resize: none;
+    max-height: 2lh;
 }

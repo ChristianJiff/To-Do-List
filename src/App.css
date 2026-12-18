@@ -1,29 +1,44 @@
 :root {
-  --bg: #ffffff;
-  --card-bg: #ffffff;
-  --text: #111111;
-  --sidebar-bg: #f4f4f5;
-  --sidebar-text: #111111;
-  --header-bg: #f7f7f8;
-  --header-text: #111111;
-  --active-bg: #e4e4e7;
-  --border: #e5e5e5;
-  --profile: black;
-  --user: #f4f4f5;
+    --bg: #FAF7F7;
+    --card-bg: #FFFFFF;
+    --text: #2B2022;
+    --sidebar-bg: #8B2F3A;
+    --sidebar-text: #FFFFFF;
+    --header-bg: #FFFFFF;
+    --header-text: #2B2022;
+    --active-bg: #A83F4D;
+    --border: #E5D5D8;
+    --profile: #FFFFFF;
+    --add: #F1E9EA;
+    --hover: #6B1F2A;
+    --successhover: #E5D5D8;
+    --dangerhover: #E5D5D8;
+    --success: #F1E9EA;
+    --danger: #F1E9EA;
+    --user: #8B2F3A;
 }
-/*[data-theme="dark"] {
-  --bg: #0a0a0a;
-  --card-bg: #141414;
-  --text: #f5f5f5;
-  --sidebar-bg: #111111;
-  --sidebar-text: #f5f5f5;
-  --header-bg: #141414;
-  --header-text: #f5f5f5;
-  --active-bg: #27272a;
-  --border: #5c5b5b;
-  --profile: #ffffff;
-}*/
 [data-theme="dark"] {
+  --bg: #121212;
+  --card-bg: #1e1e1e;
+  --text: #f5f5f5;
+  --sidebar-bg: #6B1F2A;
+  --sidebar-text: #f5f5f5;
+  --header-bg: #1a1a1a;
+  --header-text: #f5f5f5;
+  --active-bg: #8B2835;
+  --border: #3a3335;
+  --profile: #f5f5f5;
+  --add: #6B1F2A;
+  --hover: #8b2835;
+  --successhover: #91313b;
+  --dangerhover: #313131;
+  --success: #6B1F2A;
+  --danger: #1f1f1f;
+  --user: #6B1F2A;
+}
+
+
+/*[data-theme="dark"] {
   --bg: #ffffff;
   --card-bg: #ffffff;
   --text: #1f1f1f;
@@ -35,7 +50,7 @@
   --border: #e4e4e4;
   --profile: #8b4a4a;
   --user: #532d2d;
-}
+}*/
 body{
     margin: 0;
     background-color: var(--bg);
@@ -67,6 +82,9 @@ body{
 .navButton{
     color: var(--sidebar-text);
 }
+.navButton:hover{
+    background-color: var(--hover);
+}
 .to-do-container{
     background-color: var(--card-bg);
     color: var(--text);
@@ -88,4 +106,44 @@ body{
 .name{
     background-color: var(--user);
     color: var(--sidebar-text);
+}
+.add-button{
+    background-color: var(--add);
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+.add-button:hover{
+    background-color: var(--dangerhover);
+}
+.done-button, .undo-button{
+    background-color: var(--success);
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+.done-button:hover, .undo-button:hover{
+    background-color: var(--successhover);
+}
+.delete-button, .clear-button{
+    background-color: var(--danger);
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+.delete-button:hover, .clear-button:hover{
+    background-color: var(--dangerhover);
+}
+.input, .description{
+    color: var(--text);
+    background-color: var(--card-bg);
+    border: 1px solid var(--border);
+}
+.input.placeholder{
+    color: var(--text);
+}
+.dates{
+    color: var(--text);
+    background-color: var(--card-bg);
+    border: 1px solid var(--border);
+}
+th, td{
+    border-bottom: 1px solid var(--border);
 }

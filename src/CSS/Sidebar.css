@@ -20,6 +20,7 @@
     object-fit: cover;
     flex-shrink: 0;
     cursor: pointer;
+    border-color: black;
 }
 .navButton{
     font-size: 1.5rem;
