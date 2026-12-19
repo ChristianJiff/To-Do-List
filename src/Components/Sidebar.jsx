@@ -2,6 +2,7 @@ import React, {useState, useEffect} from 'react'
 import { NavLink } from 'react-router'
 import '../CSS/Sidebar.css'
 import pic from '../assets/pic.png'
+import {List, ListChecks} from "lucide-react";
 
 function Sidebar(){
     const [name, setName] = useState(localStorage.getItem('name') || 'Name')
@@ -29,8 +30,8 @@ function Sidebar(){
                 </div>
                 
                 <nav className="nav">
-                    <NavLink to="/" end className="navButton">Tasks</NavLink> 
-                    <NavLink to="/completed" className="navButton">Completed</NavLink>
+                    <NavLink to="/" end className="navButton"><List/>Tasks</NavLink> 
+                    <NavLink to="/completed" className="navButton"><ListChecks/>Completed</NavLink>
                 </nav>
             </aside>
         </>

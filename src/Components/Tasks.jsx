@@ -1,5 +1,6 @@
 import React, {useState, useEffect} from 'react'
 import '../CSS/Tasks.css'
+import {Trash, Undo2, CircleCheck, CircleX} from "lucide-react";
 
 function Tasks({tab}){
 
@@ -84,7 +85,7 @@ function Tasks({tab}){
         <div className="to-do-container">
             <div className="title-row">
                 <h1 className="to-do">To-Do-List</h1>
-                <span className="counter">Tasks to do: {count}</span>
+                <span className="counter">{tab === "completed" ? "Tasks completed:" : "Tasks to do:"} {count}</span>
             </div>
             <div>
             <div className="input-container">
@@ -97,19 +98,19 @@ function Tasks({tab}){
                 placeholder="Enter a task.."/>
 
                 <input
-                    className="dates"
+                    className={newDeadline ? "dates" : "dates blank"}
                     type="date"
                     onChange={(e) => setNewDeadline (e.target.value)}
-                    value={newDeadline}/>
+                    value={newDeadline}/>   
 
                 <input
-                    className="dates"
+                    className={newTime ? "dates" : "dates blank"}
                     type="time"
                     onChange={(e) => setNewTime (e.target.value)}
                     value={newTime}
                     />
 
-            <button className="add-button" onClick={addTask}>Add</button>
+            <button className="add-button" onClick={addTask}>Add task</button>
             </div>
             <table>
                 <thead>
@@ -125,7 +126,7 @@ function Tasks({tab}){
                         const overdue = task.deadline && new Date(task.deadline + "T" + (task.time || "23:59")) < now && !task.done;
                     return (
                     <tr key={task.id}>
-                        <td className="tsk">{task.text}</td>
+                        <td className={overdue ? "tsk-overdue" : "tsk"}>{task.text}</td>
                         <td>
                             <textarea 
                             rows = {2}
@@ -133,8 +134,8 @@ function Tasks({tab}){
                             value={task.description || ""}
                             placeholder="Enter description" 
                             onChange={(e) => updateDesc(task.id, e.target.value)} 
-                            style={{fontSize: (task.description || "").length > 33 ? "1rem" : "1.4rem"}}
-                            onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), e.target.blur())}/>
+                            style={{fontSize: (task.description || "").length > 33 ? "1.3rem" : "1.3rem"}}
+                            onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && (e.preventDefault(), e.target.blur())}/>
                         </td>
                         <td className={overdue ? "dl-overdue" : "dl"}>
                             <div className="deadlines">
@@ -143,10 +144,10 @@ function Tasks({tab}){
                             </div>
                         </td>
                         <td>
-                            {tab === "completed" ? (<button className="undo-button" onClick={() => doneTask(task.id)}>Clear</button>) 
-                            : (<button className="done-button" onClick={() => doneTask(task.id)}>Done</button>)}
-                            {tab === "completed" ? (<button className="clear-button" onClick={() => deleteTask(task.id)}>Undo</button>) 
-                            : (<button className="delete-button" onClick={() => deleteTask(task.id)}>Delete</button>)}
+                            {tab === "completed" ? (<button className="undo-button" onClick={() => doneTask(task.id)}><Undo2/>Undo</button>) 
+                            : (<button className="done-button" onClick={() => doneTask(task.id)}><CircleCheck/>Done</button>)}
+                            {tab === "completed" ? (<button className="clear-button" onClick={() => deleteTask(task.id)}><Trash/>Clear</button>) 
+                            : (<button className="delete-button" onClick={() => deleteTask(task.id)}><CircleX/>Delete</button>)}
                         </td>
                     </tr>)})}
                 </tbody>

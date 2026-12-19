@@ -1,21 +1,24 @@
 :root {
-    --bg: #FAF7F7;
+    font-family: "Inter Variable", Arial, Helvetica, sans-serif;
+    --bg: #fbf9f9;
     --card-bg: #FFFFFF;
     --text: #2B2022;
     --sidebar-bg: #8B2F3A;
     --sidebar-text: #FFFFFF;
     --header-bg: #FFFFFF;
     --header-text: #2B2022;
-    --active-bg: #A83F4D;
+    --active-bg: #fbf9f9;/*A83F4D*/
     --border: #E5D5D8;
     --profile: #FFFFFF;
-    --add: #F1E9EA;
+    --add: #ffffff;
     --hover: #6B1F2A;
-    --successhover: #E5D5D8;
-    --dangerhover: #E5D5D8;
-    --success: #F1E9EA;
-    --danger: #F1E9EA;
+    --successhover: hsl(0, 0%, 95%);
+    --dangerhover: hsl(0, 0%, 95%);
+    --success: #FFFFFF;
+    --danger: #FFFFFF;
     --user: #8B2F3A;
+    --scroller: #7a2432;
+    --scroll: #e5e5e5;
 }
 [data-theme="dark"] {
   --bg: #121212;
@@ -25,16 +28,18 @@
   --sidebar-text: #f5f5f5;
   --header-bg: #1a1a1a;
   --header-text: #f5f5f5;
-  --active-bg: #8B2835;
+  --active-bg: #121212;/*8B2835*/
   --border: #3a3335;
   --profile: #f5f5f5;
   --add: #6B1F2A;
   --hover: #8b2835;
-  --successhover: #91313b;
-  --dangerhover: #313131;
-  --success: #6B1F2A;
-  --danger: #1f1f1f;
+  --successhover: #313131;
+  --dangerhover: #91313b;
+  --success: #1f1f1f;
+  --danger: #6B1F2A;
   --user: #6B1F2A;
+  --scroller: #7a2432;
+  --scroll: #2a2a2a;
 }
 
 
@@ -74,7 +79,7 @@ body{
 .sidebar{
     color: var(--sidebar-text);
     background-color: var(--sidebar-bg);
-    border-right: 1px solid var(--border);
+    border-right: 0px solid var(--border);
 }
 .profile{
         border: 3px solid var(--profile);
@@ -91,10 +96,9 @@ body{
     border: var(--border);
 }
 .navButton.active{
-    padding-left: 30px;
-    color: var(--sidebar-text);
+    color: var(--text);
     background-color: var(--active-bg);
-    border-radius: 5px;
+    border-radius: 24px 0 0 24px;
 }
 .themeBtn{
     background-color: var(--header-bg);
@@ -131,18 +135,15 @@ body{
 .delete-button:hover, .clear-button:hover{
     background-color: var(--dangerhover);
 }
-.input, .description{
+.input, .description, .dates{
     color: var(--text);
     background-color: var(--card-bg);
     border: 1px solid var(--border);
+    scrollbar-color: var(--scroller) var(--scroll);
+    font-family: inherit;
 }
 .input.placeholder{
     color: var(--text);
-}
-.dates{
-    color: var(--text);
-    background-color: var(--card-bg);
-    border: 1px solid var(--border);
 }
 th, td{
     border-bottom: 1px solid var(--border);
